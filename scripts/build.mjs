@@ -294,6 +294,33 @@ for (const entry of readdirSync(ROOT)) {
   cpSync(join(ROOT, entry), join(DIST, entry), {recursive: true, filter: (src) => basename(src) !== '.DS_Store'})
 }
 
+// FAQ rich results: turn each static page's visible FAQ (<details><summary>Q</summary><p>A</p></details>
+// inside <section class="section faq">) into FAQPage structured data, so the schema always matches the page.
+const stripTags = (s) =>
+  s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
+function addFaqSchema(file) {
+  const html = readFileSync(file, 'utf8')
+  if (html.includes('"FAQPage"')) return false
+  const section = html.match(/<section class="section faq">([\s\S]*?)<\/section>/)
+  if (!section) return false
+  const faqs = [...section[1].matchAll(/<details><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, q, a]) => ({q: stripTags(q), a: stripTags(a)}))
+    .filter((f) => f.q && f.a)
+  if (!faqs.length) return false
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
+  })
+  writeFileSync(file, html.replace('</head>', `<script type="application/ld+json">${jsonLd}</script>\n</head>`))
+  return true
+}
+const faqPages = [
+  ...readdirSync(DIST).filter((f) => f.endsWith('.html')).map((f) => join(DIST, f)),
+  ...readdirSync(join(DIST, 'treatments')).filter((f) => f.endsWith('.html')).map((f) => join(DIST, 'treatments', f)),
+].filter(addFaqSchema)
+console.log(`Added FAQPage schema to ${faqPages.length} page(s)`)
+
 const posts = await client.fetch(POSTS_QUERY)
 console.log(`Fetched ${posts.length} published post(s) from Sanity`)
 
