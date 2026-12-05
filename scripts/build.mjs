@@ -349,4 +349,19 @@ const entries = posts
   .join('')
 writeFileSync(sitemapPath, readFileSync(sitemapPath, 'utf8').replace('</urlset>', `  <!-- Journal posts -->\n${entries}</urlset>`))
 
+// Call / WhatsApp click tracking (track.js) on every Srenova page, including generated journal posts.
+const trackTag = '<script src="/track.js" defer></script>'
+const htmlFiles = (dir) =>
+  readdirSync(dir, {withFileTypes: true}).flatMap((e) =>
+    e.isDirectory() ? htmlFiles(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : [],
+  )
+const trackedPages = htmlFiles(DIST).filter((file) => {
+  if (basename(file).startsWith('sri_sai_foods')) return false
+  const html = readFileSync(file, 'utf8')
+  if (html.includes(trackTag) || !html.includes('</head>')) return false
+  writeFileSync(file, html.replace('</head>', `${trackTag}\n</head>`))
+  return true
+})
+console.log(`Added call/WhatsApp click tracking to ${trackedPages.length} page(s)`)
+
 console.log('Build complete → dist/')
