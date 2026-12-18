@@ -542,16 +542,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 .hero-tour .hero-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .8s;filter:saturate(.9)}
 .hero-tour.loop-on .hero-loop{opacity:1}
-.hero-tour .hero-tour-btn{position:absolute;left:28px;bottom:28px;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border:1px solid rgba(255,255,255,.16);background:rgba(16,58,46,.92);backdrop-filter:blur(10px);color:#fff;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer}
-.hero-tour .hero-tour-btn small{font-size:11px;letter-spacing:.08em;opacity:.75;font-weight:400}
-.hero-tour .hero-tour-btn .tour-icon{width:34px;height:34px;border-radius:50%;background:#C9A24E;position:relative;flex:none;transition:transform .3s}
-.hero-tour .hero-tour-btn .tour-icon::after{content:'';position:absolute;left:13px;top:10px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #0b2419}
-.hero-tour .hero-tour-btn:hover .tour-icon,.hero-tour .hero-tour-btn:focus-visible .tour-icon{transform:scale(1.1)}
-.tour-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,18,13,.88)}
-.tour-modal.open{display:flex}
-.tour-modal video{width:min(1100px,100%);max-height:85vh;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.tour-modal .tour-close{position:absolute;top:16px;right:20px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:44px;cursor:pointer}
-@media (max-width:780px){.hero-tour .hero-tour-btn{left:16px;bottom:16px}.tour-modal{padding:12px}}
 
 /* Hero with the clinic tour playing in the background */
 .hero.hero-bg{background:#cfd8d4;color:#fff;min-height:min(780px,calc(100vh - 116px));border-bottom:0;display:flex;align-items:center}
@@ -565,16 +555,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .hero-bg .eyebrow{color:var(--gold-2,#d9b56c)}
 .hero-bg .hero-copy .hero-title{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .hero-bg .eyebrow{color:#f2d28a;text-shadow:0 1px 10px rgba(0,0,0,.7)}
-.hero-bg .btn-tour{text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .hero-bg .hero-copy p:not(.hero-title){color:#fff;font-size:18px;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 .hero-bg .btn-primary{background:#C9A24E;color:#0b2419;border-color:#C9A24E}
 .hero-bg .btn-primary:hover{background:#dcb867}
 .hero-bg .btn-outline{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
 .hero-bg .btn-outline:hover{border-color:#C9A24E;color:#e8c886;background:transparent}
-.hero-bg .btn-tour{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:transparent;color:#fff;cursor:pointer;padding-left:6px}
-.hero-bg .btn-tour .tour-icon{width:30px;height:30px;border-radius:50%;background:#C9A24E;position:relative;flex:none;transition:transform .3s}
-.hero-bg .btn-tour .tour-icon::after{content:'';position:absolute;left:12px;top:9px;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent #0b2419}
-.hero-bg .btn-tour:hover .tour-icon,.hero-bg .btn-tour:focus-visible .tour-icon{transform:scale(1.12)}
 .hero-bg .hero-trust{border-top:1px solid rgba(255,255,255,.2)}
 .hero-bg .hero-trust div{border-right:1px solid rgba(255,255,255,.16)}
 .hero-bg .hero-trust strong{color:#fff}
@@ -634,7 +619,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h1 class="eyebrow">Skin, Hair &amp; Aesthetic Clinic in Nallagandla, Hyderabad</h1>
           <p class="display hero-title">Medical expertise.<br><span class="gold">Quiet confidence.</span></p>
           <p>Specialist-led skin, hair, aesthetic and plastic surgery care.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#services">Explore Services</a><a class="btn btn-outline" href="/contact">Book a Consultation</a><button class="btn btn-tour" type="button" data-tour-open><span class="tour-icon" aria-hidden="true"></span>Watch the clinic tour</button></div>
+          <div class="hero-actions"><a class="btn btn-primary" href="#services">Explore Services</a><a class="btn btn-outline" href="/contact">Book a Consultation</a></div>
         </div>
       </div>
     </section>
@@ -832,21 +817,12 @@ v.addEventListener('play',function(){w.classList.add('playing');v.controls=true;
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"SRENOVA clinic tour","description":"A walk through SRENOVA Advance Aesthetics & Plastic Surgery Center in Gopanpally, Hyderabad: reception, consultation and treatment rooms, laser room, operation theatre and recovery rooms.","thumbnailUrl":"https://www.srenova.in/assets/video/clinic-tour-poster.webp","uploadDate":"2026-12-18","duration":"PT1M16S","contentUrl":"https://www.srenova.in/assets/video/clinic-tour.mp4","embedUrl":"https://www.srenova.in/#clinic-tour"}</script>
 
-<div class="tour-modal" id="tourModal" role="dialog" aria-modal="true" aria-label="SRENOVA clinic tour video"><button class="tour-close" type="button" aria-label="Close video">&times;</button><video controls playsinline preload="none" controlslist="nodownload" poster="assets/video/clinic-tour-poster.webp"></video></div>
 <script>
 (function(){
 var h=document.querySelector('.hero-tour');if(!h)return;var lv=h.querySelector('.hero-loop');
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
 function startLoop(){if(calm||save)return;var sm=window.matchMedia&&matchMedia('(max-width:780px)').matches;lv.src=lv.getAttribute(sm?'data-src-mobile':'data-src');var p=lv.play();lv.addEventListener('playing',function(){h.classList.add('loop-on')},{once:true});if(p&&p.catch)p.catch(function(){});}
 if(document.readyState==='complete')setTimeout(startLoop,300);else window.addEventListener('load',function(){setTimeout(startLoop,300)});
-var m=document.getElementById('tourModal'),mv=m.querySelector('video'),sent=false;
-function open(){m.classList.add('open');if(!mv.src)mv.src='assets/video/clinic-tour.mp4';mv.currentTime=0;mv.play();if(!lv.paused)lv.pause();
- if(!sent){sent=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'clinic_tour_play',tour_location:'hero'});}m.querySelector('.tour-close').focus();}
-function close(){mv.pause();m.classList.remove('open');if(h.classList.contains('loop-on'))lv.play();h.querySelector('[data-tour-open]').focus();}
-document.querySelectorAll('[data-tour-open]').forEach(function(b){b.addEventListener('click',open)});
-m.querySelector('.tour-close').addEventListener('click',close);
-m.addEventListener('click',function(e){if(e.target===m)close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
 })();
 </script>
 </body>
