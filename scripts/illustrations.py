@@ -35,10 +35,10 @@ def scaled(body, k=.8, cx=320, cy=200):
     return f'<g transform="translate({cx},{cy}) scale({k}) translate({-cx},{-cy})">{body}</g>'
 
 
-def label(x, y, px, py, title, note, side="left", k=1):
+def label(x, y, px, py, title, note, side="left", k=1, cx=320, cy=200):
     """Gold title + muted note at (x, y); leader line to the point (px, py).
     k: scale of the figure the point belongs to (see scaled())."""
-    px, py = round(320 + (px - 320) * k, 1), round(200 + (py - 200) * k, 1)
+    px, py = round(cx + (px - cx) * k, 1), round(cy + (py - cy) * k, 1)
     if side == "left":
         tx, anchor, elbow = 14, "start", 120
     else:
@@ -411,6 +411,34 @@ def face_treatment_map():
     return frame("Treatment map: Botox points on one side of the face, filler areas on the other", body)
 
 
+
+def hairline_design():
+    body = face_front()
+    body += line("M232,96 C250,62 286,50 320,50 C354,50 390,62 408,96", GOLD, 2.6, "8 6")
+    body += line("M236,112 C232,96 240,84 252,78 M404,112 C408,96 400,84 388,78", GOLD, 1.8)
+    for x, y in [(262, 72), (284, 60), (304, 54), (336, 54), (356, 60), (378, 72)]:
+        body += f'<circle cx="{x}" cy="{y}" r="3" fill="{GOLD}"/>'
+    body += line("M320,50 L320,176", SOFT, 1.2, "4 6")
+    body = scaled(body, .86)
+    body += label(14, 70, 262, 72, "NEW HAIRLINE", "Drawn to suit your face", "left", k=.86)
+    body += label(626, 140, 404, 108, "TEMPLES", "Soft, natural corners", "right", k=.86)
+    body += label(14, 290, 320, 176, "FACIAL THIRDS", "Keeps proportions balanced", "left", k=.86)
+    return frame("Hairline design drawn on the forehead: new hairline, temple points and facial proportions", body)
+
+
+def nose_balance():
+    body = face_front()
+    for y in (56, 140, 250, 362):
+        body += line(f"M180,{y} L460,{y}", GOLD, 1.4, "6 7")
+    body += line("M296,160 L296,262 M344,160 L344,262", GOLD, 1.6)
+    body += line("M300,248 L340,248 M300,248 l6,-4 M300,248 l6,4 M340,248 l-6,-4 M340,248 l-6,4", GOLD, 1.4)
+    body = scaled(body, .86)
+    body += label(14, 70, 190, 140, "FACIAL THIRDS", "Forehead, nose, lower face", "left", k=.86)
+    body += label(626, 150, 344, 200, "NOSE WIDTH", "Matched to eye spacing", "right", k=.86)
+    body += label(14, 290, 300, 290, "LIPS AND CHIN", "Balanced with the nose", "left", k=.86)
+    return frame("Rhinoplasty facial balance: facial thirds, nose width and balance with the lips and chin", body)
+
+
 FIGURES = {
     "tummy-tuck-assessment": tummy_tuck_assessment,
     "tummy-tuck-plan": tummy_tuck_plan,
@@ -428,6 +456,8 @@ FIGURES = {
     "follicle-miniaturisation": follicle_miniaturisation,
     "face-lines": face_lines,
     "face-treatment-map": face_treatment_map,
+    "hairline-design": hairline_design,
+    "nose-balance": nose_balance,
 }
 
 if __name__ == "__main__":
