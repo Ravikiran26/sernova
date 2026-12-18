@@ -586,6 +586,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .hero-bg .hero-copy .hero-title,.hero-bg .hero-copy p{text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .hero-bg .hero-trust div{border-right:0}
 }
+
+    /* Specialist profile cards: large portrait, clear qualifications */
+    .specialists .doc-grid{gap:28px}
+    .specialists .doc{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:0;padding:0;align-items:stretch;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14)}
+    .specialists .doc-photo{position:relative;min-height:380px;background:#0a251c}
+    .specialists .doc-portrait{position:absolute;inset:0;width:100%;height:100%;border-radius:0;border:0;object-fit:cover;object-position:center 18%;filter:none}
+    .specialists .doc-info{display:flex;flex-direction:column;justify-content:center;padding:36px 34px}
+    .specialists .doc-field{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-bottom:14px}
+    .specialists .doc h3{font-size:38px;line-height:1.05;margin:0 0 18px}
+    .doc-quals{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+    .doc-quals li{font-size:13px;font-weight:600;letter-spacing:.04em;color:#fff;border:1px solid rgba(201,162,78,.6);background:rgba(201,162,78,.12);padding:6px 12px;border-radius:999px}
+    .specialists .doc p.doc-role{font-size:15px;line-height:1.5;color:rgba(255,255,255,.82);margin:0 0 22px}
+    .doc-link{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);text-decoration:none;align-self:flex-start;border-bottom:1px solid rgba(201,162,78,.5);padding-bottom:4px}
+    .doc-link:hover{color:#fff;border-color:#fff}
+    @media (max-width:1100px){.specialists .doc{grid-template-columns:1fr}.specialists .doc-photo{min-height:0;aspect-ratio:4/4.2}}
+    @media (max-width:780px){.specialists .doc{padding:0}.specialists .doc-photo{aspect-ratio:4/4.4}.specialists .doc-info{padding:28px 24px 30px}.specialists .doc h3{font-size:32px}}
 </style>
 <style>.nav-menu.nav-menu-sm{width:250px;grid-template-columns:1fr}@media(max-width:780px){.nav-menu.nav-menu-sm{width:100%}}</style>
 </head>
@@ -668,19 +684,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="section-head" data-reveal><div><div class="eyebrow">Our specialists</div><h2 class="display">The right treatment starts<br>with the right specialist.</h2></div><p>Your concern is assessed by the specialist best placed to treat it, from aesthetic medicine to plastic surgery.</p></div>
         <div class="doc-grid">
           <article class="doc" data-reveal>
-            <img class="doc-portrait" src="assets/dr-avyaktha-kaila.webp" alt="Dr. Avyaktha Kaila" loading="lazy" decoding="async" width="533" height="800">
+            <div class="doc-photo"><img class="doc-portrait" src="assets/dr-avyaktha-kaila-2026.webp" srcset="assets/dr-avyaktha-kaila-2026-480.webp 480w, assets/dr-avyaktha-kaila-2026.webp 800w" sizes="(max-width:780px) 100vw, 300px" alt="Dr. Avyaktha Kaila, Aesthetic Physician at SRENOVA" loading="lazy" decoding="async" width="800" height="1000"></div>
             <div class="doc-info">
+              <span class="doc-field">Aesthetic Medicine &amp; Hair Restoration</span>
               <h3>Dr. Avyaktha Kaila</h3>
-              <div class="cred">MBBS | FAM</div>
-              <p>Aesthetic Physician / Managing Director</p>
+              <ul class="doc-quals" aria-label="Qualifications"><li>MBBS</li><li>FAM</li></ul>
+              <p class="doc-role">Aesthetic Physician &amp; Managing Director</p>
+              <a class="doc-link" href="/about#doctors">View profile <span>→</span></a>
             </div>
           </article>
           <article class="doc" data-reveal>
-            <img class="doc-portrait" src="assets/dr-nazia-tabassum.webp" alt="Dr. Nazia Tabassum" loading="lazy" decoding="async" width="578" height="800">
+            <div class="doc-photo"><img class="doc-portrait" src="assets/dr-nazia-tabassum.webp" sizes="(max-width:780px) 100vw, 300px" alt="Dr. Nazia Tabassum, Plastic Surgeon at SRENOVA" loading="lazy" decoding="async" width="578" height="800"></div>
             <div class="doc-info">
+              <span class="doc-field">Plastic, Reconstructive &amp; Aesthetic Surgery</span>
               <h3>Dr. Nazia Tabassum</h3>
-              <div class="cred">MBBS | MS (General Surgery) | M.Ch (Plastic Surgery)</div>
-              <p>Consultant Plastic, Reconstructive & Aesthetic Surgeon</p>
+              <ul class="doc-quals" aria-label="Qualifications"><li>MBBS</li><li>MS (General Surgery)</li><li>M.Ch (Plastic Surgery)</li></ul>
+              <p class="doc-role">Consultant Plastic, Reconstructive &amp; Aesthetic Surgeon</p>
+              <a class="doc-link" href="/about#doctors">View profile <span>→</span></a>
             </div>
           </article>
         </div>

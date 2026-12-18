@@ -73,3 +73,4 @@ footer{background:#061b14;color:rgba(255,255,255,.58);padding:54px 0 24px}.foote
 @media(max-width:780px){.nav-drop.open .nav-menu{opacity:1;visibility:visible;pointer-events:auto}.nav-links .nav-drop:is(:hover,:focus-within,.open) .nav-menu{transform:none}}
 @media(max-width:780px){.wa{width:54px;height:54px;right:14px;bottom:14px}.wa:before{width:54px;height:54px}}
 h1.eyebrow{margin:0;font-family:inherit;line-height:1.5}
+.doc-quals{list-style:none;margin:4px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.doc-quals li{font-size:13px;font-weight:600;letter-spacing:.04em;color:#fff;border:1px solid rgba(201,162,78,.6);background:rgba(201,162,78,.12);padding:6px 12px;border-radius:999px;line-height:1.3}.doc-role{font-size:14px;color:rgba(255,255,255,.85);margin-bottom:16px}
