@@ -240,6 +240,177 @@ def double_chin_treatment():
     return frame("Double chin treatment: injection grid and energy-based tightening under the chin", body)
 
 
+
+def text(x, y, t, size=13, fill=GOLD, anchor="middle", weight=600, spacing=1.6):
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="{FONT}" font-size="{size}" '
+            f'letter-spacing="{spacing}" fill="{fill}" font-weight="{weight}">{t}</text>')
+
+
+def prp_process():
+    body = ""
+    # 1 blood tube
+    body += line("M136,110 L136,250 C136,266 172,266 172,250 L172,110", LINE)
+    body += line("M128,110 L180,110", LINE)
+    body += '<path d="M138,170 L170,170 L170,250 C170,262 138,262 138,250 Z" fill="rgba(160,40,40,.55)"/>'
+    # 2 centrifuge
+    body += f'<circle cx="320" cy="180" r="70" fill="rgba(251,248,243,.05)" stroke="{LINE}" stroke-width="2.5"/>'
+    body += f'<circle cx="320" cy="180" r="10" fill="none" stroke="{LINE}" stroke-width="2"/>'
+    for a in range(0, 360, 60):
+        import math
+        x, y = 320 + 44 * math.cos(math.radians(a)), 180 + 44 * math.sin(math.radians(a))
+        body += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="7" ry="14" transform="rotate({a + 90} {x:.1f} {y:.1f})" fill="rgba(201,162,78,.35)" stroke="{GOLD}" stroke-width="1.5"/>'
+    body += line("M250,110 C270,92 300,86 320,86 M392,140 C398,150 400,160 400,170", GOLD, 1.6, "4 6")
+    # 3 separated tube
+    body += line("M468,110 L468,250 C468,266 504,266 504,250 L504,110", LINE)
+    body += line("M460,110 L512,110", LINE)
+    body += '<path d="M470,130 L502,130 L502,196 L470,196 Z" fill="rgba(201,162,78,.55)"/>'
+    body += '<path d="M470,200 L502,200 L502,250 C502,262 470,262 470,250 Z" fill="rgba(160,40,40,.55)"/>'
+    # arrows
+    body += line("M200,180 L236,180 M236,180 l-8,-6 M236,180 l-8,6", GOLD, 2)
+    body += line("M404,180 L440,180 M440,180 l-8,-6 M440,180 l-8,6", GOLD, 2)
+    # captions
+    body += text(154, 300, "BLOOD SAMPLE") + text(154, 324, "Small draw from the arm", 11.5, MUTED, weight=400, spacing=0.3)
+    body += text(320, 300, "SPUN IN CLINIC") + text(320, 324, "Separates the layers", 11.5, MUTED, weight=400, spacing=0.3)
+    body += text(486, 300, "PLASMA READY") + text(486, 324, "Golden layer used for scalp", 11.5, MUTED, weight=400, spacing=0.3)
+    return frame("PRP preparation: blood sample, spun in a centrifuge, golden plasma layer separated", body)
+
+
+def scalp_top(thin_crown=True, thin_front=True):
+    """Head seen from above, face pointing up."""
+    parts = [
+        '<path d="M320,40 C392,40 440,98 440,190 C440,282 392,350 320,350 C248,350 200,282 200,190 C200,98 248,40 320,40 Z" fill="rgba(251,248,243,.05)"/>',
+        line("M320,40 C392,40 440,98 440,190 C440,282 392,350 320,350 C248,350 200,282 200,190 C200,98 248,40 320,40 Z"),
+        text(320, 26, "FRONT", 10.5, MUTED, weight=500, spacing=2),
+        line("M200,176 C188,178 186,208 200,212", LINE, 2.2),
+        line("M440,176 C452,178 454,208 440,212", LINE, 2.2),
+    ]
+    # hair texture: short strokes
+    import random
+    rnd = random.Random(4)
+    for _ in range(260):
+        x, y = rnd.uniform(212, 428), rnd.uniform(56, 340)
+        if ((x - 320) / 112) ** 2 + ((y - 195) / 150) ** 2 > 0.92:
+            continue
+        if thin_front and ((x - 320) / 70) ** 2 + ((y - 92) / 40) ** 2 < 1 and rnd.random() < .75:
+            continue
+        if thin_crown and ((x - 320) / 56) ** 2 + ((y - 250) / 50) ** 2 < 1 and rnd.random() < .8:
+            continue
+        parts.append(line(f"M{x:.0f},{y:.0f} l{rnd.uniform(-3, 3):.1f},{rnd.uniform(6, 9):.1f}", SOFT, 1.3))
+    return "".join(parts)
+
+
+def scalp_injection_map():
+    body = scalp_top()
+    body += '<ellipse cx="320" cy="92" rx="70" ry="40" fill="rgba(201,162,78,.12)" stroke="#C9A24E" stroke-width="1.5" stroke-dasharray="5 6"/>'
+    body += '<ellipse cx="320" cy="250" rx="56" ry="50" fill="rgba(201,162,78,.12)" stroke="#C9A24E" stroke-width="1.5" stroke-dasharray="5 6"/>'
+    for x in range(268, 380, 16):
+        for y in (80, 100):
+            body += f'<circle cx="{x}" cy="{y}" r="2.6" fill="{GOLD}"/>'
+    for x in range(284, 364, 16):
+        for y in (230, 250, 270):
+            body += f'<circle cx="{x}" cy="{y}" r="2.6" fill="{GOLD}"/>'
+    body += label(14, 80, 252, 92, "HAIRLINE", "Thinning temples and front", "left")
+    body += label(626, 240, 376, 250, "CROWN", "Even grid of small injections", "right")
+    body += label(14, 300, 300, 300, "SESSIONS", "Planned as a course", "left")
+    return frame("Scalp seen from above with PRP injection points at the hairline and crown", body)
+
+
+def scalp_assessment():
+    body = scalp_top()
+    body += line("M320,60 L320,330", GOLD, 2, "6 6")
+    body += line("M312,170 L328,170 M312,166 L312,174 M328,166 L328,174", GOLD, 1.6)
+    body += f'<circle cx="320" cy="250" r="54" fill="none" stroke="{GOLD}" stroke-width="2" stroke-dasharray="7 7"/>'
+    body += f'<circle cx="388" cy="150" r="22" fill="rgba(201,162,78,.10)" stroke="{GOLD}" stroke-width="1.6"/>'
+    body += label(14, 140, 316, 170, "PART WIDTH", "Wider part means thinning", "left")
+    body += label(14, 290, 268, 262, "CROWN", "Density checked up close", "left")
+    body += label(626, 110, 404, 136, "DERMOSCOPY", "Magnified follicle check", "right")
+    return frame("Scalp assessment from above: part width, crown density and magnified follicle check", body)
+
+
+def skin_layers(y0=150):
+    return "".join([
+        f'<rect x="60" y="{y0}" width="520" height="200" fill="rgba(251,248,243,.04)"/>',
+        line(f"M60,{y0} L580,{y0}", LINE, 2.5),
+        line(f"M60,{y0 + 70} L580,{y0 + 70}", SOFT, 1.4, "5 7"),
+    ])
+
+
+def follicle(x, top, depth, width, hair_w, bulb=True, active=True):
+    col = GOLD if active else SOFT
+    out = line(f"M{x - width},{top} C{x - width},{top + depth * .6} {x - width - 4},{top + depth} {x},{top + depth + 12} "
+               f"C{x + width + 4},{top + depth} {x + width},{top + depth * .6} {x + width},{top}", LINE, 2)
+    if bulb:
+        out += f'<ellipse cx="{x}" cy="{top + depth}" rx="{width + 2}" ry="10" fill="rgba(201,162,78,.30)" stroke="{col}" stroke-width="1.6"/>'
+    out += line(f"M{x},{top + depth - 8} L{x},{top - 110}", col, hair_w)
+    return out
+
+
+def follicle_cycle():
+    body = skin_layers()
+    body += follicle(180, 150, 150, 16, 5, True, True)
+    body += follicle(320, 150, 90, 12, 2.4, True, False)
+    body += follicle(460, 150, 150, 16, 5, True, True)
+    body += line("M232,250 L268,250 M268,250 l-8,-6 M268,250 l-8,6", GOLD, 2)
+    body += line("M372,250 L408,250 M408,250 l-8,-6 M408,250 l-8,6", GOLD, 2)
+    body += text(180, 384, "GROWING") + text(320, 384, "RESTING") + text(460, 384, "REACTIVATED")
+    body += text(320, 28, "GROWTH FACTORS SUPPORT RESTING FOLLICLES", 12, MUTED, weight=500, spacing=1.2)
+    return frame("Hair follicle cycle: growing, resting and reactivated follicles under the scalp", body)
+
+
+def follicle_miniaturisation():
+    body = skin_layers()
+    body += follicle(160, 150, 160, 18, 6, True, True)
+    body += follicle(320, 150, 112, 12, 3.2, True, True)
+    body += follicle(480, 150, 70, 8, 1.4, True, False)
+    body += text(160, 384, "HEALTHY") + text(320, 384, "THINNING") + text(480, 384, "MINIATURISED")
+    body += text(320, 28, "FINDING THE CAUSE EARLY PROTECTS FOLLICLES", 12, MUTED, weight=500, spacing=1.2)
+    return frame("Hair follicle miniaturisation: healthy, thinning and miniaturised follicles", body)
+
+
+def face_front():
+    return "".join([
+        '<path d="M320,30 C400,30 446,92 446,176 C446,262 398,340 346,362 C330,368 310,368 294,362 C242,340 194,262 194,176 C194,92 240,30 320,30 Z" fill="rgba(251,248,243,.05)"/>',
+        line("M320,30 C400,30 446,92 446,176 C446,262 398,340 346,362 C330,368 310,368 294,362 C242,340 194,262 194,176 C194,92 240,30 320,30 Z"),
+        line("M246,148 C262,136 288,134 302,142", LINE, 2.2), line("M394,148 C378,136 352,134 338,142", LINE, 2.2),
+        line("M252,176 C264,166 284,166 296,176 C284,184 264,184 252,176 Z", LINE, 2),
+        line("M344,176 C356,166 376,166 388,176 C376,184 356,184 344,176 Z", LINE, 2),
+        line("M318,182 C316,214 306,236 300,248 C310,256 330,256 340,248", LINE, 2),
+        line("M290,290 C306,282 334,282 350,290 C334,302 306,302 290,290 Z", LINE, 2),
+    ])
+
+
+def face_lines():
+    body = face_front()
+    for y in (78, 92, 106):
+        body += line(f"M262,{y} C296,{y - 6} 344,{y - 6} 378,{y}", GOLD, 1.8)
+    body += line("M310,128 L308,150 M330,128 L332,150", GOLD, 1.8)
+    for side in (-1, 1):
+        bx = 320 + side * 82
+        body += line(f"M{bx},{170} l{side * 18},-8 M{bx},{178} l{side * 20},0 M{bx},{186} l{side * 18},8", GOLD, 1.8)
+    body = scaled(body, .86)
+    body += text(320, 388, "CHECKED AT REST AND WHILE MOVING", 11.5, MUTED, weight=500, spacing=1.2)
+    body += label(14, 70, 262, 92, "FOREHEAD LINES", "Raised brows", "left", k=.86)
+    body += label(14, 230, 310, 140, "FROWN LINES", "Between the brows", "left", k=.86)
+    body += label(626, 150, 418, 178, "CROW'S FEET", "Smile lines at the eyes", "right", k=.86)
+    return frame("Expression lines checked on the face: forehead, frown lines and crow's feet", body)
+
+
+def face_treatment_map():
+    body = face_front()
+    body += line("M320,40 L320,360", SOFT, 1.2, "4 6")
+    for x, y in [(270, 84), (292, 78), (312, 132), (238, 172), (244, 186), (282, 98)]:
+        body += f'<circle cx="{x}" cy="{y}" r="4" fill="{GOLD}"/>'
+    body += '<ellipse cx="392" cy="222" rx="28" ry="18" fill="rgba(201,162,78,.28)" stroke="#C9A24E" stroke-width="1.5"/>'
+    body += '<path d="M344,240 C352,262 354,276 350,290" stroke="#C9A24E" stroke-width="6" stroke-opacity=".45" fill="none" stroke-linecap="round"/>'
+    body += '<path d="M322,284 C336,282 346,286 350,290 C340,300 326,302 322,300 Z" fill="rgba(201,162,78,.35)"/>'
+    body = scaled(body, .86)
+    body += label(14, 70, 270, 84, "BOTOX POINTS", "Relaxes moving lines", "left", k=.86)
+    body += label(14, 260, 244, 186, "CROW'S FEET", "Tiny doses at the eyes", "left", k=.86)
+    body += label(626, 150, 404, 214, "FILLER: CHEEKS", "Restores lost volume", "right", k=.86)
+    body += label(626, 330, 350, 270, "FILLER: FOLDS, LIPS", "Shape and support", "right", k=.86)
+    return frame("Treatment map: Botox points on one side of the face, filler areas on the other", body)
+
+
 FIGURES = {
     "tummy-tuck-assessment": tummy_tuck_assessment,
     "tummy-tuck-plan": tummy_tuck_plan,
@@ -250,6 +421,13 @@ FIGURES = {
     "breast-implants-placement": breast_implants_placement,
     "double-chin-assessment": double_chin_assessment,
     "double-chin-treatment": double_chin_treatment,
+    "prp-process": prp_process,
+    "scalp-injection-map": scalp_injection_map,
+    "scalp-assessment": scalp_assessment,
+    "follicle-cycle": follicle_cycle,
+    "follicle-miniaturisation": follicle_miniaturisation,
+    "face-lines": face_lines,
+    "face-treatment-map": face_treatment_map,
 }
 
 if __name__ == "__main__":
