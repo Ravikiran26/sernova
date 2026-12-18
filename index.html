@@ -552,6 +552,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .tour-modal video{width:min(1100px,100%);max-height:85vh;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .tour-modal .tour-close{position:absolute;top:16px;right:20px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:44px;cursor:pointer}
 @media (max-width:780px){.hero-tour .hero-tour-btn{left:16px;bottom:16px}.tour-modal{padding:12px}}
+
+/* Hero with the clinic tour playing in the background */
+.hero.hero-bg{background:#0b2419;color:#fff;min-height:min(780px,calc(100vh - 116px));border-bottom:0;display:flex;align-items:center}
+.hero-bg .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg .hero-media img,.hero-bg .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-bg .hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,30,22,.94) 0%,rgba(8,30,22,.82) 38%,rgba(8,30,22,.35) 72%,rgba(8,30,22,.18) 100%),linear-gradient(0deg,rgba(8,30,22,.55) 0%,transparent 35%)}
+.hero-bg .hero-loop{opacity:0;transition:opacity 1s}
+.hero-bg.loop-on .hero-loop{opacity:1}
+.hero-bg .hero-grid{grid-template-columns:1fr;min-height:0;position:relative;z-index:2}
+.hero-bg .hero-copy{max-width:700px;padding:88px 0 72px}
+.hero-bg .eyebrow{color:var(--gold-2,#d9b56c)}
+.hero-bg .hero-copy .hero-title{color:#fff}
+.hero-bg .hero-copy p{color:rgba(255,255,255,.82)}
+.hero-bg .btn-primary{background:#C9A24E;color:#0b2419;border-color:#C9A24E}
+.hero-bg .btn-primary:hover{background:#dcb867}
+.hero-bg .btn-outline{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.hero-bg .btn-outline:hover{border-color:#C9A24E;color:#e8c886;background:transparent}
+.hero-bg .btn-tour{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:transparent;color:#fff;cursor:pointer;padding-left:6px}
+.hero-bg .btn-tour .tour-icon{width:30px;height:30px;border-radius:50%;background:#C9A24E;position:relative;flex:none;transition:transform .3s}
+.hero-bg .btn-tour .tour-icon::after{content:'';position:absolute;left:12px;top:9px;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent #0b2419}
+.hero-bg .btn-tour:hover .tour-icon,.hero-bg .btn-tour:focus-visible .tour-icon{transform:scale(1.12)}
+.hero-bg .hero-trust{border-top:1px solid rgba(255,255,255,.2)}
+.hero-bg .hero-trust div{border-right:1px solid rgba(255,255,255,.16)}
+.hero-bg .hero-trust strong{color:#fff}
+.hero-bg .hero-trust span{color:rgba(255,255,255,.66)}
+@media (max-width:780px){
+.hero.hero-bg{min-height:auto}
+.hero-bg .hero-media::after{background:linear-gradient(180deg,rgba(8,30,22,.55) 0%,rgba(8,30,22,.72) 50%,rgba(8,30,22,.9) 100%)}
+.hero-bg .hero-copy{padding:64px 0 48px}
+.hero-bg .hero-copy .hero-title,.hero-bg .hero-copy p{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero-bg .hero-trust div{border-right:0}
+}
 </style>
 <style>.nav-menu.nav-menu-sm{width:250px;grid-template-columns:1fr}@media(max-width:780px){.nav-menu.nav-menu-sm{width:100%}}</style>
 </head>
@@ -577,13 +609,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="hero hero-bg hero-tour" id="home">
+      <div class="hero-media" aria-hidden="true"><img src="assets/video/clinic-tour-loop-poster.webp" alt="" fetchpriority="high" width="1280" height="616"><video class="hero-loop" muted loop playsinline preload="none" data-src="assets/video/clinic-tour-loop.mp4" tabindex="-1"></video></div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 class="eyebrow">Skin, Hair &amp; Aesthetic Clinic in Nallagandla, Hyderabad</h1>
           <p class="display hero-title">Medical expertise.<br><span class="gold">Quiet confidence.</span></p>
           <p>Specialist-led dermatology, hair restoration, aesthetic medicine and plastic surgery — with diagnosis first, considered planning and outcomes that still look like you.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#services">Explore Services</a><a class="btn btn-outline" href="/contact">Book a Consultation</a></div>
+          <div class="hero-actions"><a class="btn btn-primary" href="#services">Explore Services</a><a class="btn btn-outline" href="/contact">Book a Consultation</a><button class="btn btn-tour" type="button" data-tour-open><span class="tour-icon" aria-hidden="true"></span>Watch the clinic tour</button></div>
           <div class="hero-trust">
             <div><strong>Skin</strong><span>Clinical dermatology & laser care</span></div>
             <div><strong>Hair</strong><span>Medical trichology & restoration</span></div>
@@ -591,7 +624,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div><strong>Surgery</strong><span>Specialist planning & guidance</span></div>
           </div>
         </div>
-        <div class="hero-visual hero-tour"><img src="assets/video/clinic-tour-loop-poster.webp" alt="Reception at SRENOVA clinic in Gopanpally, Hyderabad" fetchpriority="high" width="900" height="616"><video class="hero-loop" muted loop playsinline preload="none" data-src="assets/video/clinic-tour-loop.mp4" aria-hidden="true" tabindex="-1"></video><button class="hero-tour-btn" type="button" data-tour-open><span class="tour-icon" aria-hidden="true"></span>Watch the full tour <small>1:16</small></button></div>
+        
       </div>
     </section>
 
