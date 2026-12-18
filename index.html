@@ -612,7 +612,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <main>
     <section class="hero hero-bg hero-tour" id="home">
-      <div class="hero-media" aria-hidden="true"><img src="assets/video/clinic-tour-loop-poster.webp" alt="" fetchpriority="high" width="1280" height="616"><video class="hero-loop" muted loop playsinline preload="none" data-src="assets/video/clinic-tour-loop.mp4" tabindex="-1"></video></div>
+      <div class="hero-media" aria-hidden="true"><img src="assets/video/clinic-tour-loop-poster.webp" alt="" fetchpriority="high" width="1280" height="616"><video class="hero-loop" muted loop playsinline preload="none" data-src="assets/video/clinic-tour-loop.mp4" data-src-mobile="assets/video/clinic-tour-loop-mobile.mp4" tabindex="-1"></video></div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 class="eyebrow">Skin, Hair &amp; Aesthetic Clinic in Nallagandla, Hyderabad</h1>
@@ -817,7 +817,7 @@ v.addEventListener('play',function(){w.classList.add('playing');v.controls=true;
 (function(){
 var h=document.querySelector('.hero-tour');if(!h)return;var lv=h.querySelector('.hero-loop');
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
-function startLoop(){if(calm||save)return;lv.src=lv.getAttribute('data-src');var p=lv.play();lv.addEventListener('playing',function(){h.classList.add('loop-on')},{once:true});if(p&&p.catch)p.catch(function(){});}
+function startLoop(){if(calm||save)return;var sm=window.matchMedia&&matchMedia('(max-width:780px)').matches;lv.src=lv.getAttribute(sm?'data-src-mobile':'data-src');var p=lv.play();lv.addEventListener('playing',function(){h.classList.add('loop-on')},{once:true});if(p&&p.catch)p.catch(function(){});}
 if(document.readyState==='complete')setTimeout(startLoop,300);else window.addEventListener('load',function(){setTimeout(startLoop,300)});
 var m=document.getElementById('tourModal'),mv=m.querySelector('video'),sent=false;
 function open(){m.classList.add('open');if(!mv.src)mv.src='assets/video/clinic-tour.mp4';mv.currentTime=0;mv.play();if(!lv.paused)lv.pause();
