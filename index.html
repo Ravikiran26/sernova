@@ -529,7 +529,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
 
       h1.eyebrow{margin:0;font-family:inherit;line-height:1.5}
-  </style>
+  
+.clinic-tour video{display:block;width:100%;height:auto;aspect-ratio:1280/616;object-fit:cover;background:#0d241a;box-shadow:var(--shadow)}
+.clinic-tour .tour-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(8,26,19,.05),rgba(8,26,19,.45));color:#fff;font:inherit}
+.clinic-tour .tour-icon{width:78px;height:78px;border-radius:50%;background:#C9A24E;box-shadow:0 10px 30px rgba(0,0,0,.3);position:relative;transition:transform .3s}
+.clinic-tour .tour-icon::after{content:'';position:absolute;left:31px;top:24px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #0b2419}
+.clinic-tour .tour-play:hover .tour-icon,.clinic-tour .tour-play:focus-visible .tour-icon{transform:scale(1.08)}
+.clinic-tour .tour-label{text-align:left;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.clinic-tour .tour-label small{display:block;margin-top:6px;font-size:12px;letter-spacing:.1em;opacity:.85;font-weight:400}
+.clinic-tour.playing .tour-play{display:none}
+@media (max-width:780px){.clinic-tour .tour-icon{width:62px;height:62px}.clinic-tour .tour-icon::after{left:25px;top:19px;border-width:12px 0 12px 19px}.clinic-tour .tour-label{font-size:11px}}
+</style>
 <style>.nav-menu.nav-menu-sm{width:250px;grid-template-columns:1fr}@media(max-width:780px){.nav-menu.nav-menu-sm{width:100%}}</style>
 </head>
 <body>
@@ -670,7 +680,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="section clinic">
       <div class="container clinic-grid">
         <div class="clinic-copy" data-reveal><div class="eyebrow">Inside SRENOVA</div><h2 class="display">A clinical environment,<br>designed to feel calm.</h2><p>Calm, private consultation and treatment rooms on Gopanpally Road, Nallagandla, opposite Aparna Neo Mall.</p><a class="link" href="/contact">Visit the Clinic <span>→</span></a></div>
-        <div class="clinic-photo" data-reveal><img src="assets/facility-waiting.webp" srcset="assets/facility-waiting-800.webp 800w, assets/facility-waiting.webp 1600w" sizes="(max-width: 780px) 100vw, 50vw" alt="Patient waiting lounge at SRENOVA clinic" style="object-position:center center" loading="lazy" decoding="async" width="1600" height="877"></div>
+        <div class="clinic-photo clinic-tour" id="clinic-tour" data-reveal>
+          <video id="clinicTour" src="assets/video/clinic-tour.mp4" poster="assets/video/clinic-tour-poster.webp" preload="none" playsinline controls controlslist="nodownload" width="1280" height="616" aria-label="Video tour of the SRENOVA clinic"></video>
+          <button class="tour-play" type="button" aria-label="Play the clinic tour video"><span class="tour-icon" aria-hidden="true"></span><span class="tour-label">Watch the clinic tour <small>1:16</small></span></button>
+        </div>
       </div>
     </section>
 
@@ -749,5 +762,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if(_menu)_menu.addEventListener('click',()=>_nav.classList.toggle('open'));
     document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>_nav.classList.remove('open')));
   </script>
+
+<script>
+(function(){var w=document.querySelector('.clinic-tour');if(!w)return;var v=w.querySelector('video'),b=w.querySelector('.tour-play'),sent=false;v.controls=false;
+b.addEventListener('click',function(){w.classList.add('playing');v.controls=true;v.play();});
+v.addEventListener('play',function(){w.classList.add('playing');v.controls=true;if(!sent){sent=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'clinic_tour_play'});}});
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"SRENOVA clinic tour","description":"A walk through SRENOVA Advance Aesthetics & Plastic Surgery Center in Gopanpally, Hyderabad: reception, consultation and treatment rooms, laser room, operation theatre and recovery rooms.","thumbnailUrl":"https://www.srenova.in/assets/video/clinic-tour-poster.webp","uploadDate":"2026-12-18","duration":"PT1M16S","contentUrl":"https://www.srenova.in/assets/video/clinic-tour.mp4","embedUrl":"https://www.srenova.in/#clinic-tour"}</script>
 </body>
 </html>
