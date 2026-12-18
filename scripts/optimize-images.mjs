@@ -19,7 +19,7 @@ const ASSETS = join(ROOT, 'assets')
 const ORIGINALS = join(ROOT, 'assets-originals')
 
 // Referenced by og:image, twitter:image, JSON-LD "image"/"logo" and the favicon.
-const SOCIAL_COPIES = new Set(['logo.png', 'clinic-reception-hero.png'])
+const SOCIAL_COPIES = new Set(['logo.png'])
 
 const RASTER = /\.(png|jpe?g)$/i
 const QUALITY = 80
