@@ -554,17 +554,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (max-width:780px){.hero-tour .hero-tour-btn{left:16px;bottom:16px}.tour-modal{padding:12px}}
 
 /* Hero with the clinic tour playing in the background */
-.hero.hero-bg{background:#0b2419;color:#fff;min-height:min(780px,calc(100vh - 116px));border-bottom:0;display:flex;align-items:center}
+.hero.hero-bg{background:#cfd8d4;color:#fff;min-height:min(780px,calc(100vh - 116px));border-bottom:0;display:flex;align-items:center}
 .hero-bg .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-bg .hero-media img,.hero-bg .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.hero-bg .hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,30,22,.94) 0%,rgba(8,30,22,.82) 38%,rgba(8,30,22,.35) 72%,rgba(8,30,22,.18) 100%),linear-gradient(0deg,rgba(8,30,22,.55) 0%,transparent 35%)}
-.hero-bg .hero-loop{opacity:0;transition:opacity 1s}
+.hero-bg .hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.3) 42%,rgba(0,0,0,0) 70%)}
+.hero-bg .hero-loop{opacity:0;transition:opacity 1s;filter:none}
 .hero-bg.loop-on .hero-loop{opacity:1}
 .hero-bg .hero-grid{grid-template-columns:1fr;min-height:0;position:relative;z-index:2}
 .hero-bg .hero-copy{max-width:700px;padding:88px 0 72px}
 .hero-bg .eyebrow{color:var(--gold-2,#d9b56c)}
-.hero-bg .hero-copy .hero-title{color:#fff}
-.hero-bg .hero-copy p{color:rgba(255,255,255,.82)}
+.hero-bg .hero-copy .hero-title{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero-bg .eyebrow{color:#f2d28a;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero-bg .btn-tour{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero-bg .hero-copy p:not(.hero-title){color:#fff;font-size:18px;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 .hero-bg .btn-primary{background:#C9A24E;color:#0b2419;border-color:#C9A24E}
 .hero-bg .btn-primary:hover{background:#dcb867}
 .hero-bg .btn-outline{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
@@ -579,7 +581,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .hero-bg .hero-trust span{color:rgba(255,255,255,.66)}
 @media (max-width:780px){
 .hero.hero-bg{min-height:auto}
-.hero-bg .hero-media::after{background:linear-gradient(180deg,rgba(8,30,22,.55) 0%,rgba(8,30,22,.72) 50%,rgba(8,30,22,.9) 100%)}
+.hero-bg .hero-media::after{background:rgba(0,0,0,.38)}
 .hero-bg .hero-copy{padding:64px 0 48px}
 .hero-bg .hero-copy .hero-title,.hero-bg .hero-copy p{text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .hero-bg .hero-trust div{border-right:0}
@@ -615,16 +617,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="hero-copy">
           <h1 class="eyebrow">Skin, Hair &amp; Aesthetic Clinic in Nallagandla, Hyderabad</h1>
           <p class="display hero-title">Medical expertise.<br><span class="gold">Quiet confidence.</span></p>
-          <p>Specialist-led dermatology, hair restoration, aesthetic medicine and plastic surgery — with diagnosis first, considered planning and outcomes that still look like you.</p>
+          <p>Specialist-led skin, hair, aesthetic and plastic surgery care.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#services">Explore Services</a><a class="btn btn-outline" href="/contact">Book a Consultation</a><button class="btn btn-tour" type="button" data-tour-open><span class="tour-icon" aria-hidden="true"></span>Watch the clinic tour</button></div>
-          <div class="hero-trust">
-            <div><strong>Skin</strong><span>Clinical dermatology & laser care</span></div>
-            <div><strong>Hair</strong><span>Medical trichology & restoration</span></div>
-            <div><strong>Aesthetics</strong><span>Refinement, not excess</span></div>
-            <div><strong>Surgery</strong><span>Specialist planning & guidance</span></div>
-          </div>
         </div>
-        
       </div>
     </section>
 
