@@ -550,7 +550,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .hero-bg .hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.3) 42%,rgba(0,0,0,0) 70%)}
 .hero-bg .hero-loop{opacity:1;transition:none;filter:none;z-index:0}
 .hero-bg .hero-media img{z-index:1;transition:opacity 1s}
-.hero-bg.loop-on .hero-media img{opacity:0}
+.hero-bg.loop-on .hero-media img,.hero-bg.loop-ready .hero-media img{opacity:0}
+.hero-pause{position:absolute;right:20px;top:20px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;transition:background .2s}
+.hero-bg.loop-ready .hero-pause{display:flex}
+.hero-pause:hover,.hero-pause:focus-visible{background:rgba(0,0,0,.6);outline:2px solid #C9A24E;outline-offset:2px}
+.hp-pause{width:12px;height:14px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+.hp-play{display:none;width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.hero-pause.is-paused .hp-pause{display:none}.hero-pause.is-paused .hp-play{display:block}
+@media (max-width:780px){.hero-pause{right:14px;top:14px}}
 .hero-bg .hero-media::after{z-index:2}
 .hero-bg .hero-grid{grid-template-columns:1fr;min-height:0;position:relative;z-index:2}
 .hero-bg .hero-copy{max-width:700px;padding:88px 0 72px}
@@ -615,7 +622,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <main>
     <section class="hero hero-bg hero-tour" id="home">
-      <div class="hero-media" aria-hidden="true"><img src="assets/video/clinic-tour-loop-poster.webp" alt="" fetchpriority="high" width="1280" height="616"><video class="hero-loop" muted loop playsinline preload="none" data-src="assets/video/clinic-tour-loop.mp4" data-src-mobile="assets/video/clinic-tour-loop-mobile.mp4" tabindex="-1"></video></div>
+      <div class="hero-media" aria-hidden="true"><img src="assets/video/clinic-tour-loop-poster.webp" alt="" fetchpriority="high" width="1280" height="616"><video class="hero-loop" muted loop playsinline preload="none" data-src="assets/video/clinic-tour-loop.mp4" data-src-mobile="assets/video/clinic-tour-loop-mobile.mp4" tabindex="-1"></video></div><button class="hero-pause" type="button" aria-pressed="false" aria-label="Pause background video"><span class="hp-pause" aria-hidden="true"></span><span class="hp-play" aria-hidden="true"></span></button>
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 class="eyebrow">Skin, Hair &amp; Aesthetic Clinic in Nallagandla, Hyderabad</h1>
@@ -821,27 +828,26 @@ v.addEventListener('play',function(){w.classList.add('playing');v.controls=true;
 
 <script>
 (function(){
-var h=document.querySelector('.hero-tour');if(!h)return;var lv=h.querySelector('.hero-loop');
-var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
-var started=false,waiting=false,last='';
-var dbgOn=/[?&]videodebug/.test(location.search),box,log=[],t0=Date.now();
-function dbg(m){if(m){last=m;log.push(((Date.now()-t0)/1000).toFixed(1)+'s '+m);if(log.length>10)log.shift();}if(!dbgOn)return;
- if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:8px;right:8px;top:90px;z-index:99999;background:rgba(0,0,0,.88);color:#0f0;font:11px/1.35 monospace;padding:8px 10px;white-space:pre-wrap;pointer-events:none';(document.body||document.documentElement).appendChild(box);setInterval(function(){dbg()},1000);}
- box.textContent='VIDEO DEBUG\nreduce-motion: '+calm+'  save-data: '+!!save+'\nstarted: '+started+'  waiting for tap: '+waiting+'\nsrc: '+(lv.currentSrc||'-').split('/').pop()+'\nreadyState: '+lv.readyState+'  network: '+lv.networkState+'  paused: '+lv.paused+'  time: '+lv.currentTime.toFixed(1)+'\nerror: '+(lv.error?lv.error.code+' '+(lv.error.message||''):'none')+'\nmuted: '+lv.muted+'  autoplay: '+lv.autoplay+'  inline: '+lv.playsInline+'\n--- events ---\n'+log.join('\n')+'\n'+navigator.userAgent;}
-if(dbgOn){['loadstart','loadedmetadata','loadeddata','canplay','canplaythrough','play','playing','pause','waiting','stalled','suspend','abort','emptied','error'].forEach(function(e){lv.addEventListener(e,function(){dbg('event '+e)})});
- window.addEventListener('error',function(e){dbg('page error: '+e.message)});dbg('debug on');}
-function kick(){var p=lv.play();if(p&&p.then)p.then(function(){dbg('playing')},function(e){dbg('blocked: '+e.name+' '+e.message);waitForTouch()});}
+var h=document.querySelector('.hero-tour');if(!h)return;var lv=h.querySelector('.hero-loop'),btn=h.querySelector('.hero-pause');
+var save=navigator.connection&&navigator.connection.saveData,started=false,waiting=false,userPaused=false;
+try{userPaused=localStorage.getItem('heroVideoPaused')==='1'}catch(e){}
+function setBtn(){if(!btn)return;var off=userPaused||lv.paused;btn.setAttribute('aria-pressed',off?'true':'false');btn.setAttribute('aria-label',off?'Play background video':'Pause background video');btn.classList.toggle('is-paused',off);}
+function kick(){if(userPaused)return;var p=lv.play();if(p&&p.then)p.then(function(){},function(){waitForTouch()});}
 function waitForTouch(){if(waiting)return;waiting=true;var ev=['touchend','click','keydown'];
  function done(){waiting=false;ev.forEach(function(e){removeEventListener(e,go,true)});}
- function go(){var p=lv.play();if(p&&p.then)p.then(function(){dbg('playing after tap');done()},function(e){dbg('tap blocked: '+e.name+' '+e.message)});}
+ function go(e){if(userPaused||(btn&&e&&btn.contains(e.target)))return;var p=lv.play();if(p&&p.then)p.then(done,function(){});}
  ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});}
-function startLoop(){if(started)return;if(calm||save){dbg('skipped: '+(calm?'Reduce Motion is on':'data saver is on'));return;}started=true;var sm=window.matchMedia&&matchMedia('(max-width:780px)').matches;
- lv.muted=true;lv.defaultMuted=true;lv.playsInline=true;lv.setAttribute('playsinline','');lv.setAttribute('webkit-playsinline','');lv.autoplay=true;
- lv.addEventListener('playing',function(){h.classList.add('loop-on')},{once:true});lv.addEventListener('error',function(){dbg('video error '+(lv.error&&lv.error.code))});
- lv.src=lv.getAttribute(sm?'data-src-mobile':'data-src');lv.load();kick();dbg('started, src set');
- setTimeout(function(){if(lv.paused&&!waiting){dbg('watchdog: not playing after 5s, reloading');lv.load();kick();}},5000);}
+function startLoop(){if(started||save)return;started=true;var sm=window.matchMedia&&matchMedia('(max-width:780px)').matches;
+ lv.muted=true;lv.defaultMuted=true;lv.playsInline=true;lv.setAttribute('playsinline','');lv.setAttribute('webkit-playsinline','');lv.autoplay=!userPaused;
+ lv.addEventListener('loadeddata',function(){h.classList.add('loop-ready')},{once:true});
+ lv.addEventListener('playing',function(){h.classList.add('loop-on','loop-ready')});
+ lv.src=lv.getAttribute(sm?'data-src-mobile':'data-src');lv.load();
+ if(userPaused){lv.preload='auto';}else{kick();setTimeout(function(){if(lv.paused&&!waiting&&!userPaused){lv.load();kick();}},5000);}}
+lv.addEventListener('play',setBtn);lv.addEventListener('pause',setBtn);
+if(btn){setBtn();btn.addEventListener('click',function(){userPaused=!lv.paused;try{localStorage.setItem('heroVideoPaused',userPaused?'1':'0')}catch(e){}
+ setBtn();if(userPaused){lv.pause();}else{if(!started)startLoop();var p=lv.play();if(p&&p.catch)p.catch(function(){});}});}
 if(document.readyState==='complete')startLoop();else{window.addEventListener('load',startLoop);setTimeout(startLoop,2500);}
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&started&&lv.paused)kick()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&started&&lv.paused&&!userPaused)kick()});
 })();
 </script>
 </body>
